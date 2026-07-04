@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haoyu Personal Dashboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111827;
+      color: #f9fafb;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 16px 50px;
+    }
+
+    header {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+
+    .subtitle {
+      color: #9ca3af;
+      margin-top: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      color: #e5e7eb;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #4b5563;
+      border-radius: 10px;
+      background: #111827;
+      color: #f9fafb;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 72px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 13px;
+      background: #374151;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #4b5563;
+      transform: translateY(-1px);
+    }
+
+    button.primary {
+      background: #2563eb;
+    }
+
+    button.primary:hover {
+      background: #1d4ed8;
+    }
+
+    button.danger {
+      background: #b91c1c;
+    }
+
+    button.danger:hover {
+      background: #991b1b;
+    }
+
+    button.good {
+      background: #15803d;
+    }
+
+    button.good:hover {
+      background: #166534;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat span {
+      display: block;
+      color: #9ca3af;
+      font-size: 0.85rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.6rem;
+      margin-top: 4px;
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+      background: #111827;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #374151;
+      height: 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #22c55e;
+      transition: 0.3s;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filters select,
+    .filters input {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .task {
+      background: #111827;
+      border: 1px solid #374151;
+      border-left: 6px solid #6b7280;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .task.done {
+      opacity: 0.6;
+      text-decoration: line-through;
+    }
+
+    .task.high {
+      border-left-color: #ef4444;
+    }
+
+    .task.medium {
+      border-left-color: #f59e0b;
+    }
+
+    .task.low {
+      border-left-color: #22c55e;
+    }
+
+    .task-title {
+      font-weight: bold;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      color: #9ca3af;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .timer {
+      text-align: center;
+    }
+
+    .timer-display {
+      font-size: 4rem;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .note {
+      color: #9ca3af;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    .quote {
+      background: #111827;
+      border-left: 5px solid #60a5fa;
+      border-radius: 12px;
+      padding: 14px;
+      color: #dbeafe;
+    }
+
+    @media (max-width: 800px) {
+      .grid,
+      .form-row,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .timer-display {
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>Haoyu Personal Dashboard</h1>
+      <p class="subtitle">IELTS, fitness, applications, and daily tasks in one place.</p>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Add New Task</h2>
+
+        <label for="taskTitle">Task</label>
+        <input id="taskTitle" placeholder="e.g. Finish IELTS listening Section 3" />
+
+        <div class="form-row">
+          <div>
+            <label for="taskCategory">Category</label>
+            <select id="taskCategory">
+              <option value="IELTS">IELTS</option>
+              <option value="Fitness">Fitness</option>
+              <option value="Application">Application</option>
+              <option value="Life">Life</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="taskDate">Deadline</label>
+            <input id="taskDate" type="date" />
+          </div>
+
+          <div>
+            <label for="taskMinutes">Estimated minutes</label>
+            <input id="taskMinutes" type="number" value="30" min="1" max="600" />
+          </div>
+        </div>
+
+        <label for="taskNote">Note</label>
+        <textarea id="taskNote" placeholder="Add details, materials, or reminders."></textarea>
+
+        <div class="button-row">
+          <button class="primary" onclick="addTask()">Add Task</button>
+          <button onclick="addPresetTasks()">Add Useful Presets</button>
+          <button class="danger" onclick="clearAllTasks()">Clear All</button>
+        </div>
+      </div>
+
+      <div class="card timer">
+        <h2>Focus Timer</h2>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div id="timerLabel" class="note">Focus mode</div>
+
+        <div class="preset-grid">
+          <button onclick="setTimer(25, 'Focus mode')">25</button>
+          <button onclick="setTimer(50, 'Deep work')">50</button>
+          <button onclick="setTimer(90, 'Long study')">90</button>
+        </div>
+
+        <div class="button-row" style="justify-content:center;">
+          <button class="primary" onclick="startTimer()">Start</button>
+          <button onclick="pauseTimer()">Pause</button>
+          <button onclick="resetTimer()">Reset</button>
+        </div>
+
+        <p class="note">Use this when doing IELTS reading, listening review, or writing practice.</p>
+      </div>
+
+      <div class="card full">
+        <h2>Progress</h2>
+
+        <div class="stats">
+          <div class="stat">
+            <span>Total</span>
+            <strong id="totalStat">0</strong>
+          </div>
+
+          <div class="stat">
+            <span>Done</span>
+            <strong id="doneStat">0</strong>
+          </div>
+
+          <div class="stat">
+            <span>High Priority</span>
+            <strong id="highStat">0</strong>
+          </div>
+
+          <div class="stat">
+            <span>Minutes Left</span>
+            <strong id="minutesStat">0</strong>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="card full">
+        <h2>Tasks</h2>
+
+        <div class="filters">
+          <input id="searchInput" placeholder="Search tasks..." oninput="renderTasks()" />
+
+          <select id="categoryFilter" onchange="renderTasks()">
+            <option value="All">All categories</option>
+            <option value="IELTS">IELTS</option>
+            <option value="Fitness">Fitness</option>
+            <option value="Application">Application</option>
+            <option value="Life">Life</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <select id="statusFilter" onchange="renderTasks()">
+            <option value="All">All status</option>
+            <option value="Active">Active</option>
+            <option value="Done">Done</option>
+          </select>
+        </div>
+
+        <div class="task-list" id="taskList"></div>
+
+        <div class="button-row">
+          <button onclick="exportTasks()">Export JSON</button>
+          <button onclick="importTasks()">Import JSON</button>
+        </div>
+
+        <textarea id="dataBox" placeholder="Exported data will appear here. Paste JSON here to import."></textarea>
+      </div>
+
+      <div class="card full">
+        <h2>Today’s Reminder</h2>
+        <div class="quote" id="dailyQuote"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let tasks = JSON.parse(localStorage.getItem("haoyuTasks")) || [];
+
+    const quotes = [
+      "Do the next small thing. Not the perfect thing.",
+      "A weak day still counts if you show up.",
+      "IELTS improves through correction, not panic.",
+      "Fitness is not a daily weight number. It is a weekly direction.",
+      "Applications become easier when each document has a clear status.",
+      "Thirty focused minutes are better than three anxious hours."
+    ];
+
+    function saveTasks() {
+      localStorage.setItem("haoyuTasks", JSON.stringify(tasks));
+    }
+
+    function generateId() {
+      return Date.now().toString() + Math.random().toString(16).slice(2);
+    }
+
+    function addTask() {
+      const title = document.getElementById("taskTitle").value.trim();
+      const category = document.getElementById("taskCategory").value;
+      const priority = document.getElementById("taskPriority").value;
+      const deadline = document.getElementById("taskDate").value;
+      const minutes = Number(document.getElementById("taskMinutes").value) || 30;
+      const note = document.getElementById("taskNote").value.trim();
+
+      if (!title) {
+        alert("Please enter a task.");
+        return;
+      }
+
+      tasks.unshift({
+        id: generateId(),
+        title,
+        category,
+        priority,
+        deadline,
+        minutes,
+        note,
+        done: false,
+        createdAt: new Date().toISOString()
+      });
+
+      document.getElementById("taskTitle").value = "";
+      document.getElementById("taskNote").value = "";
+      document.getElementById("taskMinutes").value = "30";
+
+      saveTasks();
+      renderTasks();
+    }
+
+    function addPresetTasks() {
+      const today = new Date().toISOString().slice(0, 10);
+
+      const presets = [
+        {
+          title: "IELTS Listening: finish one section and review mistakes",
+          category: "IELTS",
+          priority: "high",
+          deadline: today,
+          minutes: 45,
+          note: "Focus on spelling, plurals, and signal words."
+        },
+        {
+          title: "IELTS Reading: one passage with time limit",
+          category: "IELTS",
+          priority: "high",
+          deadline: today,
+          minutes: 50,
+          note: "Review why each wrong answer is wrong."
+        },
+        {
+          title: "Speaking Part 1: practise 3 topics naturally",
+          category: "IELTS",
+          priority: "medium",
+          deadline: today,
+          minutes: 25,
+          note: "Use real details, not template answers."
+        },
+        {
+          title: "Fitness: 7000 steps or strength training",
+          category: "Fitness",
+          priority: "medium",
+          deadline: today,
+          minutes: 45,
+          note: "Do not judge progress by one-day weight change."
+        },
+        {
+          title: "Application: check documents and deadlines",
+          category: "Application",
+          priority: "medium",
+          deadline: today,
+          minutes: 30,
+          note: "Update school status, housing, IELTS, and bank card tasks."
+        }
+      ];
+
+      for (const item of presets) {
+        tasks.unshift({
+          id: generateId(),
+          ...item,
+          done: false,
+          createdAt: new Date().toISOString()
+        });
+      }
+
+      saveTasks();
+      renderTasks();
+    }
+
+    function toggleTask(id) {
+      tasks = tasks.map(task => {
+        if (task.id === id) {
+          return { ...task, done: !task.done };
+        }
+        return task;
+      });
+
+      saveTasks();
+      renderTasks();
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(task => task.id !== id);
+      saveTasks();
+      renderTasks();
+    }
+
+    function clearAllTasks() {
+      const confirmed = confirm("Delete all tasks?");
+      if (!confirmed) return;
+
+      tasks = [];
+      saveTasks();
+      renderTasks();
+    }
+
+    function renderTasks() {
+      const list = document.getElementById("taskList");
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const categoryFilter = document.getElementById("categoryFilter").value;
+      const statusFilter = document.getElementById("statusFilter").value;
+
+      let filtered = tasks.filter(task => {
+        const matchesSearch =
+          task.title.toLowerCase().includes(search) ||
+          task.note.toLowerCase().includes(search);
+
+        const matchesCategory =
+          categoryFilter === "All" || task.category === categoryFilter;
+
+        const matchesStatus =
+          statusFilter === "All" ||
+          (statusFilter === "Done" && task.done) ||
+          (statusFilter === "Active" && !task.done);
+
+        return matchesSearch && matchesCategory && matchesStatus;
+      });
+
+      list.innerHTML = "";
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="note">No tasks found.</div>';
+      }
+
+      for (const task of filtered) {
+        const div = document.createElement("div");
+        div.className = "task " + task.priority + (task.done ? " done" : "");
+
+        const deadlineText = task.deadline ? "Deadline: " + task.deadline : "No deadline";
+
+        div.innerHTML = `
+          <div class="task-title">${escapeHTML(task.title)}</div>
+          <div class="meta">
+            ${task.category} · ${task.priority.toUpperCase()} · ${deadlineText} · ${task.minutes} min
+          </div>
+          <div>${escapeHTML(task.note || "No note.")}</div>
+          <div class="task-actions">
+            <button class="good" onclick="toggleTask('${task.id}')">
+              ${task.done ? "Undo" : "Done"}
+            </button>
+            <button onclick="startTaskTimer(${task.minutes}, '${escapeJS(task.title)}')">
+              Focus
+            </button>
+            <button class="danger" onclick="deleteTask('${task.id}')">
+              Delete
+            </button>
+          </div>
+        `;
+
+        list.appendChild(div);
+      }
+
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = tasks.length;
+      const done = tasks.filter(task => task.done).length;
+      const high = tasks.filter(task => task.priority === "high" && !task.done).length;
+      const minutes = tasks
+        .filter(task => !task.done)
+        .reduce((sum, task) => sum + Number(task.minutes || 0), 0);
+
+      document.getElementById("totalStat").textContent = total;
+      document.getElementById("doneStat").textContent = done;
+      document.getElementById("highStat").textContent = high;
+      document.getElementById("minutesStat").textContent = minutes;
+
+      const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById("progressBar").style.width = percent + "%";
+    }
+
+    function exportTasks() {
+      document.getElementById("dataBox").value = JSON.stringify(tasks, null, 2);
+    }
+
+    function importTasks() {
+      try {
+        const data = JSON.parse(document.getElementById("dataBox").value);
+        if (!Array.isArray(data)) {
+          alert("Invalid data.");
+          return;
+        }
+
+        tasks = data;
+        saveTasks();
+        renderTasks();
+        alert("Tasks imported.");
+      } catch {
+        alert("Invalid JSON.");
+      }
+    }
+
+    function escapeHTML(text) {
+      return text
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function escapeJS(text) {
+      return text.replaceAll("'", "\\'");
+    }
+
+    // Timer
+    let timerInterval = null;
+    let totalSeconds = 25 * 60;
+    let remainingSeconds = totalSeconds;
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(remainingSeconds / 60);
+      const seconds = remainingSeconds % 60;
+      document.getElementById("timerDisplay").textContent =
+        String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+    }
+
+    function setTimer(minutes, label) {
+      pauseTimer();
+      totalSeconds = minutes * 60;
+      remainingSeconds = totalSeconds;
+      document.getElementById("timerLabel").textContent = label;
+      updateTimerDisplay();
+    }
+
+    function startTaskTimer(minutes, title) {
+      setTimer(minutes, title);
+      startTimer();
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerDisplay();
+        } else {
+          pauseTimer();
+          alert("Focus session finished.");
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      remainingSeconds = totalSeconds;
+      updateTimerDisplay();
+    }
+
+    function setDailyQuote() {
+      const index = new Date().getDate() % quotes.length;
+      document.getElementById("dailyQuote").textContent = quotes[index];
+    }
+
+    setDailyQuote();
+    updateTimerDisplay();
+    renderTasks();
+  </script>
+</body>
+</html>
